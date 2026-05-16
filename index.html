@@ -1,705 +1,921 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Afia – Developer Portfolio</title>
-  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet"/>
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-<link
-      href="https://cdn.jsdelivr.net/npm/daisyui@5"
-      rel="stylesheet"
-      type="text/css"
-    />
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
   <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
     :root {
       --accent: #f97316;
-      --accent-hover: #ea6a0a;
-      --bg-cream: #f9c791;
-      --bg-section: #f6eee5;
-      --text-dark: #1a1a1a;
-      --text-muted: #01050c;
-      --border-light: #ede8df;
-    }
-    body { font-family: 'DM Sans', sans-serif; background: #f6cc87; color: var(--text-dark); }
-    h1, h2, h3, .display { font-family: 'Playfair Display', serif; }
-
-    /* Navbar */
-    .navbar-custom { background: #fff; border-bottom: 1px solid var(--border-light); }
-
-    /* Hero */
-    .hero-section {
-      background: var(--bg-cream);
-      position: relative;
-      overflow: hidden;
-    }
-    .hero-blob {
-      position: absolute;
-      right: 80px; top: 50%;
-      transform: translateY(-50%);
-      width: 320px; height: 320px;
-      background: radial-gradient(circle at 50% 50%, #fde8d0 0%, #fbd5b0 60%, transparent 100%);
-      border-radius: 50%;
-      z-index: 0;
-    }
-    .hero-img-wrap {
-      position: relative; z-index: 1;
-      width: 260px; height: 260px;
-      border-radius: 50%;
-      overflow: hidden;
-      border: 5px solid #fff;
-      box-shadow: 0 8px 40px rgba(249,115,22,0.15);
-    }
-    .hero-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
-
-    /* Vertical text */
-    .vertical-text {
-      writing-mode: vertical-rl;
-      text-orientation: mixed;
-      transform: rotate(180deg);
-      letter-spacing: 0.35em;
-      font-size: 0.7rem;
-      font-weight: 600;
-      color: #d1c8bc;
-      text-transform: uppercase;
-      position: absolute;
-      left: 1rem;
-      top: 50%;
-      transform: rotate(180deg) translateY(50%);
+      --accent-dark: #ea6a0a;
+      --accent-light: #fff3e8;
+      --white: #ffffff;
+      --cream: #fdf8f3;
+      --bg-section: #f6f1ea;
+      --border: #e8e0d6;
+      --text: #1a1a1a;
+      --muted: #888;
+      --sidebar-w: 52px;
     }
 
-    /* Buttons */
-    .btn-primary-custom {
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+    }
+
+    /* ═══════════════════════════════
+       NAVBAR
+    ═══════════════════════════════ */
+    .navbar {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      height: 60px;
+      display: flex;
+      align-items: center;
+      padding: 0 2rem 0 calc(var(--sidebar-w) + 2rem);
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      justify-content: space-between;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .logo span { color: var(--accent); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #666;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .btn-hire {
       background: var(--accent);
       color: #fff;
       border: none;
-      border-radius: 6px;
-      padding: 0.55rem 1.3rem;
-      font-size: 0.85rem;
+      padding: 0.45rem 1.1rem;
+      border-radius: 5px;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
+      text-decoration: none;
       transition: background 0.2s;
     }
-    .btn-primary-custom:hover { background: var(--accent-hover); }
-    .btn-outline-custom {
-      background: transparent;
-      color: var(--text-dark);
-      border: 1.5px solid #d1c8bc;
-      border-radius: 6px;
-      padding: 0.5rem 1.3rem;
+    .btn-hire:hover { background: var(--accent-dark); }
+
+    /* ═══════════════════════════════
+       LAYOUT WRAPPER (sidebar + content)
+    ═══════════════════════════════ */
+    .page-layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar "Developer" label */
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--white);
+      border-right: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: fixed;
+      top: 60px;
+      left: 0;
+      bottom: 0;
+      z-index: 100;
+    }
+    .sidebar span {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: #c5bbb0;
+    }
+
+    /* Main content area */
+    .main-content {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+    }
+
+    /* ═══════════════════════════════
+       HERO
+    ═══════════════════════════════ */
+    .hero {
+      background: #fdf4ec;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      min-height: 480px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-left {
+      padding: 4rem 3rem 4rem 4rem;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero-greeting {
       font-size: 0.85rem;
+      font-weight: 500;
+      color: #999;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 5vw, 4.5rem);
+      font-weight: 900;
+      line-height: 1.0;
+      margin-bottom: 1rem;
+    }
+    .hero-tagline {
+      font-size: 0.875rem;
+      color: #666;
+      line-height: 1.75;
+      max-width: 340px;
+      margin-bottom: 1.75rem;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 0.65rem;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 0.6rem 1.35rem;
+      border-radius: 5px;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1.5px solid #ccc;
+      padding: 0.58rem 1.35rem;
+      border-radius: 5px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      text-decoration: none;
       transition: border-color 0.2s, color 0.2s;
     }
-    .btn-outline-custom:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
 
-    /* About */
-    .about-section { background: var(--bg-section); }
-    .about-divider { width: 40px; height: 3px; background: var(--accent); margin: 0 auto 1.5rem; border-radius: 2px; }
-    .about-info span { font-size: 0.75rem; color: var(--text-muted); display: block; margin-bottom: 2px; }
-    .about-info p { font-size: 0.9rem; font-weight: 600; }
+    /* Hero right / photo */
+    .hero-right {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      position: relative;
+      height: 100%;
+      min-height: 480px;
+    }
+    .hero-blob {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      background: #fde8d0;
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .hero-photo {
+      position: relative;
+      z-index: 1;
+      width: 280px;
+      height: 340px;
+      border-radius: 50% 50% 0 0;
+      overflow: hidden;
+      border: 4px solid var(--white);
+      box-shadow: 0 8px 40px rgba(249,115,22,0.15);
+      background: linear-gradient(to bottom, #f5dfc4, #e8c9a0);
+      animation: fadeUp 0.6s 0.15s ease both;
+      margin-bottom: 0;
+    }
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+    }
 
-    /* Skills */
-    .skill-card {
-      background: #fff;
-      border: 1.5px solid var(--border-light);
-      border-radius: 16px;
-      padding: 1.6rem 1.2rem 1.4rem;
+    /* ═══════════════════════════════
+       SECTION SHARED STYLES
+    ═══════════════════════════════ */
+    section { padding: 5rem 4rem; }
+    .section-eyebrow {
+      width: 36px;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 2px;
+      margin: 0 auto 1rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.75rem;
+      font-weight: 800;
       text-align: center;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+      margin-bottom: 0.6rem;
+    }
+    .section-sub {
+      text-align: center;
+      color: #777;
+      font-size: 0.85rem;
+      line-height: 1.75;
+      max-width: 520px;
+      margin: 0 auto 3rem;
+    }
+
+    /* ═══════════════════════════════
+       ABOUT
+    ═══════════════════════════════ */
+    .about { background: var(--white); }
+    .about-box {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2.5rem 3rem;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .about-item span {
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+    .about-item p {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* ═══════════════════════════════
+       SKILLS
+    ═══════════════════════════════ */
+    .skills { background: var(--bg-section); }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .skill-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.75rem 1.25rem 1.5rem;
+      text-align: center;
       transition: box-shadow 0.25s, transform 0.25s, border-color 0.25s;
     }
     .skill-card:hover {
-      box-shadow: 0 10px 32px rgba(249,115,22,0.14);
-      transform: translateY(-5px);
+      box-shadow: 0 8px 28px rgba(249,115,22,0.13);
+      transform: translateY(-4px);
       border-color: var(--accent);
     }
     .skill-icon {
       width: 52px; height: 52px;
-      border-radius: 14px;
+      border-radius: 12px;
       display: flex; align-items: center; justify-content: center;
       margin: 0 auto 1rem;
-      font-size: 1.5rem;
     }
+    .skill-name { font-size: 0.85rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .skill-desc { font-size: 0.75rem; color: #999; line-height: 1.6; }
 
-    /* Projects */
+    /* ═══════════════════════════════
+       PROJECTS
+    ═══════════════════════════════ */
+    .projects { background: var(--white); }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      max-width: 960px;
+      margin: 0 auto;
+    }
     .project-card {
-      background: #fff;
-      border: 1.5px solid var(--border-light);
-      border-radius: 16px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
       overflow: hidden;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
       transition: box-shadow 0.25s, transform 0.25s, border-color 0.25s;
     }
     .project-card:hover {
-      box-shadow: 0 12px 36px rgba(249,115,22,0.14);
-      transform: translateY(-5px);
+      box-shadow: 0 10px 32px rgba(249,115,22,0.13);
+      transform: translateY(-4px);
       border-color: var(--accent);
     }
     .project-img {
-      width: 100%; height: 180px;
+      width: 100%; height: 160px;
       object-fit: cover;
       display: block;
+      background: #f0e8de;
     }
+    .project-body { padding: 1.1rem 1.2rem 1.25rem; }
     .project-tag {
       display: inline-block;
-      background: #fff3e8;
+      background: var(--accent-light);
       color: var(--accent);
-      font-size: 0.7rem;
+      font-size: 0.65rem;
       font-weight: 700;
       border-radius: 20px;
-      padding: 2px 10px;
+      padding: 2px 9px;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+    .project-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+    }
+    .project-desc { font-size: 0.75rem; color: #999; line-height: 1.6; margin-bottom: 0.85rem; }
+    .project-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .tech-tag {
+      background: var(--bg-section);
+      color: #666;
+      font-size: 0.68rem;
+      border-radius: 20px;
+      padding: 2px 9px;
     }
 
-    /* Resume */
-    .resume-section { background: var(--bg-cream); }
-    .timeline-dot {
-      width: 10px; height: 10px;
-      background: var(--accent);
-      border-radius: 50%;
-      flex-shrink: 0;
-      margin-top: 6px;
+    
+    .achievements { background: var(--bg-section); }
+    .achieve-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      max-width: 760px;
+      margin: 0 auto;
     }
-    .resume-item { border-left: 2px solid var(--border-light); padding-left: 1rem; position: relative; }
+    .achieve-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: box-shadow 0.25s, transform 0.25s;
+    }
+    .achieve-card:hover {
+      box-shadow: 0 8px 28px rgba(249,115,22,0.12);
+      transform: translateY(-3px);
+    }
+    .achieve-img {
+      width: 100%; height: 160px;
+      object-fit: cover;
+      background: linear-gradient(135deg, #fde8d0, #f5d5b0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .achieve-img img { width: 100%; height: 100%; object-fit: cover; }
+    .achieve-body { padding: 1rem 1.2rem 1.25rem; }
+    .achieve-org {
+      font-size: 0.68rem;
+      color: var(--accent);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.3rem;
+    }
+    .achieve-title { font-size: 0.88rem; font-weight: 700; }
+
+    
+    .resume { background: #fdf4ec; }
+    .resume-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      max-width: 860px;
+      margin: 0 auto 2.5rem;
+    }
+    .resume-col-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 1.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .resume-col-title::before {
+      content: '';
+      width: 14px; height: 14px;
+      background: var(--accent);
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+    .resume-items { display: flex; flex-direction: column; gap: 1.5rem; }
+    .resume-item {
+      padding-left: 1.1rem;
+      border-left: 2px solid var(--border);
+      position: relative;
+    }
     .resume-item::before {
       content: '';
       position: absolute;
-      left: -5px; top: 6px;
+      left: -5px; top: 5px;
       width: 8px; height: 8px;
       background: var(--accent);
       border-radius: 50%;
     }
+    .resume-role { font-size: 0.875rem; font-weight: 700; margin-bottom: 0.2rem; }
+    .resume-where { font-size: 0.75rem; color: var(--accent); font-weight: 600; margin-bottom: 0.4rem; }
+    .resume-desc { font-size: 0.775rem; color: #666; line-height: 1.6; }
+    .resume-center { text-align: center; }
 
-    /* Contact */
-    .contact-section { background: var(--bg-section); }
+    
+    .contact { background: var(--bg-section); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .contact-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+    }
+    .contact-sub {
+      font-size: 0.82rem;
+      color: #888;
+      line-height: 1.75;
+      max-width: 260px;
+      margin-bottom: 1.5rem;
+    }
+    .social-links { display: flex; gap: 0.5rem; }
+    .social-btn {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: #eee;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #555;
+      transition: background 0.2s, color 0.2s;
+      text-decoration: none;
+    }
+    .social-btn:hover { background: var(--accent); color: #fff; }
+    .form-fields { display: flex; flex-direction: column; gap: 1.25rem; }
     .form-input {
       width: 100%;
-      border: none;
-      border-bottom: 1.5px solid #e2a75b;
       background: transparent;
+      border: none;
+      border-bottom: 1.5px solid #d5c8bc;
       padding: 0.5rem 0;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
       outline: none;
-      color: var(--text-dark);
       transition: border-color 0.2s;
     }
+    .form-input::placeholder { color: #bbb; }
     .form-input:focus { border-bottom-color: var(--accent); }
-    .form-input::placeholder { color: #b0a898; }
-
-    /* Section headers */
-    .section-title {
-      font-size: 1.6rem;
-      font-weight: 800;
-      text-align: center;
-      margin-bottom: 0.5rem;
-    }
-    .section-sub {
-      text-align: center;
-      color: var(--text-muted);
+    .btn-submit {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 0.7rem;
+      width: 100%;
+      border-radius: 5px;
       font-size: 0.875rem;
-      max-width: 480px;
-      margin: 0 auto 2.5rem;
-      line-height: 1.7;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: background 0.2s;
+    }
+    .btn-submit:hover { background: var(--accent-dark); }
+
+    
+    footer {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 1.25rem;
+      font-size: 0.78rem;
+      color: #aaa;
     }
 
-    /* Animate on scroll */
+    
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(24px); }
+      from { opacity: 0; transform: translateY(20px); }
       to   { opacity: 1; transform: translateY(0); }
     }
-    .fade-up { animation: fadeUp 0.6s ease both; }
-    .delay-1 { animation-delay: 0.1s; }
-    .delay-2 { animation-delay: 0.2s; }
-    .delay-3 { animation-delay: 0.3s; }
-    .delay-4 { animation-delay: 0.4s; }
-
-    /* Social icons */
-    .social-link {
-      width: 32px; height: 32px;
-      border-radius: 50%;
-      display: inline-flex; align-items: center; justify-content: center;
-      font-size: 0.85rem;
-      transition: background 0.2s, color 0.2s;
-    }
-    .social-link:hover { background: var(--accent); color: #fff; }
+    .fade { animation: fadeUp 0.55s ease both; }
+    .d1 { animation-delay: 0.1s; }
+    .d2 { animation-delay: 0.2s; }
+    .d3 { animation-delay: 0.3s; }
+    .d4 { animation-delay: 0.4s; }
   </style>
 </head>
 <body>
 
-  <!-- ───── NAVBAR ───── -->
-  <div class="navbar navbar-custom sticky top-0 z-50 px-6 md:px-16 py-3 shadow-sm">
-    <div class="flex-1">
-      <a class="text-xl font-bold tracking-tight" style="font-family:'Playfair Display',serif;">
-        Afi<span style="color:var(--accent)">a</span>
-      </a>
-    </div>
-    <div class="flex-none gap-6">
-      <nav class="hidden md:flex gap-7 text-sm font-medium text-gray-600">
-        <a href="#about"    class="hover:text-orange-500 transition-colors">About</a>
-        <a href="#skills"  class="hover:text-orange-500 transition-colors">Skills</a>
-        <a href="#projects" class="hover:text-orange-500 transition-colors">Projects</a>
-        <a href="#resume"  class="hover:text-orange-500 transition-colors">Resume</a>
-      </nav>
-      <a href="#contact" class="btn-primary-custom text-sm">Hire Me</a>
-    </div>
+<!-- ═══ NAVBAR ═══ -->
+<nav class="navbar">
+  <a class="logo" href="#">Afi<span>a</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#resume">Resume</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#contact" class="btn-hire">Hire Me</a></li>
+  </ul>
+</nav>
+
+<div class="page-layout">
+
+  <!-- ═══ SIDEBAR ═══ -->
+  <div class="sidebar">
+    <span>Developer</span>
   </div>
 
-  <!-- ───── HERO ───── -->
-  <section class="hero-section relative min-h-[500px] flex items-center py-20 md:py-32 px-9 md:px-20 overflow-visible">
+  <!-- ═══ MAIN ═══ -->
+  <div class="main-content">
 
-  <!-- Left Side Developer PNG -->
-  <img 
-    src="developer.png"
-    alt="Developer"
-    class="hidden md:block absolute left-6 top-0 h-500 w-auto opacity-50 object-contain pointer-events-none select-none"
-  />
-    <div class="hero-blob hidden md:block"></div>
-
-    <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-10 relative z-10">
-      <!-- Text -->
-      <div class="fade-up">
-        <p class="text-lg md:text-xl font-semibold text-gray-700 mb-3 tracking-wide uppercase">Hi, I am</p>
-        <h1 class="text-7xl md:text-9xl font-extrabold leading-tight mb-4">Afia</h1>
-        <p class="text-2xl text-gray-700 text-sm leading-relaxed max-w-sm mb-7">
-          Find what else can hold Friendly as an Honeyed formerly. His Morning because as in society behaved moments.
+    <!-- HERO -->
+    <section class="hero" style="padding:0;">
+      <div class="hero-left">
+        <p class="hero-greeting">Hi, I am</p>
+        <h1 class="hero-name">Afia</h1>
+        <p class="hero-tagline">
+          I'm a designer &amp; developer with a passion for web design. I enjoy developing simple, clean and fast websites that provide real value to the end user. Delivering work within time and budget.
         </p>
-        <div class="flex gap-3 flex-wrap">
-          <a href="cv.pdf" download class="btn-primary-custom flex items-center gap-2">
-  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"/>
-  </svg>
-  Download CV
-</a>
-          <button class="btn-outline-custom flex items-center gap-2">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        <div class="hero-btns">
+          <a href="./images/cv.pdf" download class="btn-primary">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"/></svg>
+            Download CV
+          </a>
+          <a href="#contact" class="btn-outline">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
             Contact
-          </button>
+          </a>
         </div>
       </div>
-
-      <!-- Photo -->
-      <div class="hero-img-wrap fade-up delay-2 flex-shrink-0">
-      
-        <img src="tooldp.png" alt="Afia"/>
+      <div class="hero-right">
+        <div class="hero-blob"></div>
+        <div class="hero-photo">
+          <img src="tooldp.png" alt="Afia" onerror="this.style.opacity='0'"/>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ───── ABOUT ───── -->
-  <section id="about" class="about-section py-16 px-6 md:px-20">
-    <div class="max-w-3xl mx-auto fade-up">
-      <div class="about-divider"></div>
+    <!-- ABOUT -->
+    <section id="about" class="about">
+      <div class="section-eyebrow"></div>
       <h2 class="section-title">About Me</h2>
-      <p class="section-sub">
-        I am a designer &amp; developer with a passion for web design. I enjoy developing simple, clean and trick websites that provide real value to the end user. Thousands of clients have procured exceptional results while working with me. Delivering work within time and budget which meets clients requirements in our area.
-      </p>
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 mt-6 text-center">
-        <div class="about-info">
-          <span>Name</span>
-          <p>Afia</p>
-        </div>
-        <div class="about-info">
-          <span>Email</span>
-          <p>info@gmail.com</p>
-        </div>
-        <div class="about-info">
-          <span>Date of Birth</span>
-          <p>11 November 2003</p>
-        </div>
-        <div class="about-info">
-          <span>From</span>
-          <p>Bangladesh</p>
+      <p class="section-sub">I am a designer &amp; developer with a passion for web design. I enjoy developing simple, clean and trick websites that provide real value to the end user. Thousands of clients have procured exceptional results while working with me. Delivering work within time and budget which meets clients requirements in our area.</p>
+      <div class="about-box">
+        <div class="about-grid">
+          <div class="about-item">
+            <span>Name</span>
+            <p>Afia</p>
+          </div>
+          <div class="about-item">
+            <span>Email</span>
+            <p>info@gmail.com</p>
+          </div>
+          <div class="about-item">
+            <span>Date of Birth</span>
+            <p>11 November 2003</p>
+          </div>
+          <div class="about-item">
+            <span>From</span>
+            <p>Bangladesh</p>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ───── SKILLS (What I do) ───── -->
-  <section id="skills" class="py-16 px-6 md:px-20" style="background:#fff;">
-    <div class="max-w-4xl mx-auto">
-      <div class="about-divider"></div>
-      <h2 class="section-title">What I do</h2>
-      <p class="section-sub">
-        I have more than 10 years experience building software for clients all over this world. Below is a quick overview of my main technical skill sets and technologies I use. Want to find out more about my experience? Check out my online resume and project portfolio.
-      </p>
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-5">
-        <!-- JS -->
-        <div class="skill-card fade-up delay-1">
+    <!-- SKILLS -->
+    <section id="skills" class="skills">
+      <div class="section-eyebrow"></div>
+      <h2 class="section-title">What I Do</h2>
+      <p class="section-sub">I have more than 10 years experience building software for clients all over this world. Below is a quick overview of my main technical skill sets and technologies I use.</p>
+      <div class="skills-grid">
+
+        <div class="skill-card fade d1">
           <div class="skill-icon" style="background:#fef3c7;">
-            <svg viewBox="0 0 32 32" width="26" height="26" xmlns="http://www.w3.org/2000/svg"><rect width="32" height="32" rx="4" fill="#f7df1e"/><path d="M22.5 22.2c.4.7.9 1.2 1.8 1.2.8 0 1.3-.4 1.3-1 0-.7-.5-1-1.4-1.4l-.5-.2c-1.4-.6-2.3-1.4-2.3-3 0-1.5 1.1-2.6 2.9-2.6 1.2 0 2.1.4 2.7 1.5l-1.5.9c-.3-.6-.7-.8-1.2-.8s-.9.3-.9.8c0 .5.3.8 1.1 1.1l.5.2c1.6.7 2.6 1.4 2.6 3.1 0 1.7-1.4 2.8-3.2 2.8-1.8 0-3-.9-3.5-2l1.6-.6zM14 22.4c.3.5.6.9 1.2.9.6 0 1-.2 1-1.2v-6.6h2v6.6c0 2-1.2 2.9-2.9 2.9-1.6 0-2.5-.8-2.9-1.8l1.6-.8z" fill="#000"/></svg>
+            <svg viewBox="0 0 32 32" width="26" height="26"><rect width="32" height="32" rx="4" fill="#f7df1e"/><path d="M22.5 22.2c.4.7.9 1.2 1.8 1.2.8 0 1.3-.4 1.3-1 0-.7-.5-1-1.4-1.4l-.5-.2c-1.4-.6-2.3-1.4-2.3-3 0-1.5 1.1-2.6 2.9-2.6 1.2 0 2.1.4 2.7 1.5l-1.5.9c-.3-.6-.7-.8-1.2-.8s-.9.3-.9.8c0 .5.3.8 1.1 1.1l.5.2c1.6.7 2.6 1.4 2.6 3.1 0 1.7-1.4 2.8-3.2 2.8-1.8 0-3-.9-3.5-2l1.6-.6zM14 22.4c.3.5.6.9 1.2.9.6 0 1-.2 1-1.2v-6.6h2v6.6c0 2-1.2 2.9-2.9 2.9-1.6 0-2.5-.8-2.9-1.8l1.6-.8z" fill="#000"/></svg>
           </div>
-          <h3 class="font-semibold text-sm mb-1">Vanilla JavaScript</h3>
-          <p class="text-xs text-gray-400 leading-relaxed">Lorem adlittoraque here. You can change this icon about to any of the 150+ FontAwesome 5 free icons available.</p>
+          <p class="skill-name">Vanilla JavaScript</p>
+          <p class="skill-desc">Building interactive and dynamic web applications with modern ES6+ JavaScript.</p>
         </div>
-        <!-- React -->
-        <div class="skill-card fade-up delay-2">
-          <div class="skill-icon" style="background:#e0f7fa;">
-            <svg viewBox="0 0 32 32" width="26" height="26" xmlns="http://www.w3.org/2000/svg"><circle cx="16" cy="16" r="3" fill="#61dafb"/><g stroke="#61dafb" stroke-width="1.5" fill="none"><ellipse rx="11" ry="4.5" cx="16" cy="16"/><ellipse rx="11" ry="4.5" cx="16" cy="16" transform="rotate(60 16 16)"/><ellipse rx="11" ry="4.5" cx="16" cy="16" transform="rotate(120 16 16)"/></g></svg>
-          </div>
-          <h3 class="font-semibold text-sm mb-1">React</h3>
-          <p class="text-xs text-gray-400 leading-relaxed">Lorem adlittoraque here. You can change this icon about to any of the 150+ FontAwesome 5 free icons available.</p>
-        </div>
-        <!-- Node.js -->
-        <div class="skill-card fade-up delay-3">
-          <div class="skill-icon" style="background:#e8f5e9;">
-            <svg viewBox="0 0 32 32" width="26" height="26" xmlns="http://www.w3.org/2000/svg"><path d="M16 3L4 9.5v13L16 29l12-6.5v-13L16 3z" fill="#3c873a"/><path d="M16 8v16M10 11l6 5 6-5" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
-          </div>
-          <h3 class="font-semibold text-sm mb-1">Node.js</h3>
-          <p class="text-xs text-gray-400 leading-relaxed">Lorem adlittoraque here. You can change this icon about to any of the 150+ FontAwesome 5 free icons available.</p>
-        </div>
-        <!-- MongoDB -->
-        <div class="skill-card fade-up delay-4">
-          <div class="skill-icon" style="background:#e8f5e9;">
-            <svg viewBox="0 0 32 32" width="26" height="26" xmlns="http://www.w3.org/2000/svg"><path d="M16 4c-1.5 6-5 9-5 14a5 5 0 0010 0c0-5-3.5-8-5-14z" fill="#4db33d"/><path d="M16 28v-6" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </div>
-          <h3 class="font-semibold text-sm mb-1">MongoDB</h3>
-          <p class="text-xs text-gray-400 leading-relaxed">Lorem adlittoraque here. You can change this icon about to any of the 150+ FontAwesome 5 free icons available.</p>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ───── PROJECTS ───── -->
-  <section id="projects" class="py-16 px-6 md:px-20" style="background: var(--bg-section);">
-    <div class="max-w-5xl mx-auto">
-      <div class="about-divider"></div>
+        <div class="skill-card fade d2">
+          <div class="skill-icon" style="background:#e0f7fa;">
+            <svg viewBox="0 0 32 32" width="26" height="26"><circle cx="16" cy="16" r="3" fill="#61dafb"/><g stroke="#61dafb" stroke-width="1.5" fill="none"><ellipse rx="11" ry="4.5" cx="16" cy="16"/><ellipse rx="11" ry="4.5" cx="16" cy="16" transform="rotate(60 16 16)"/><ellipse rx="11" ry="4.5" cx="16" cy="16" transform="rotate(120 16 16)"/></g></svg>
+          </div>
+          <p class="skill-name">React</p>
+          <p class="skill-desc">Creating reusable component-based UIs with React and modern hooks.</p>
+        </div>
+
+        <div class="skill-card fade d3">
+          <div class="skill-icon" style="background:#e8f5e9;">
+            <svg viewBox="0 0 32 32" width="26" height="26"><path d="M16 3L4 9.5v13L16 29l12-6.5v-13L16 3z" fill="#3c873a"/><path d="M16 8v16M10 11l6 5 6-5" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+          </div>
+          <p class="skill-name">Node.js</p>
+          <p class="skill-desc">Building scalable backend services and REST APIs with Node.js and Express.</p>
+        </div>
+
+        <div class="skill-card fade d4">
+          <div class="skill-icon" style="background:#e8f5e9;">
+            <svg viewBox="0 0 32 32" width="26" height="26"><path d="M16 4c-1.5 6-5 9-5 14a5 5 0 0010 0c0-5-3.5-8-5-14z" fill="#4db33d"/><path d="M16 28v-6" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <p class="skill-name">MongoDB</p>
+          <p class="skill-desc">Designing and managing NoSQL databases for flexible, scalable data storage.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="projects">
+      <div class="section-eyebrow"></div>
       <h2 class="section-title">My Projects</h2>
       <p class="section-sub">A selection of AI-powered projects I've built — from intelligent assistants to computer vision and generative tools.</p>
+      <div class="projects-grid">
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-
-        <!-- Project 1 -->
-        <div class="project-card fade-up delay-1">
-          <img
-            class="project-img"
-            src="https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=600&q=80"
-            alt="AI Chatbot"
-          />
-          <div class="p-5">
+        <div class="project-card fade d1">
+          <img class="project-img" src="https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=600&q=80" alt="AI Chatbot"/>
+          <div class="project-body">
             <span class="project-tag">NLP · LLM</span>
-            <h3 class="font-bold text-base mb-1" style="font-family:'Playfair Display',serif;">AI Customer Support Bot</h3>
-            <p class="text-xs text-gray-400 leading-relaxed mb-4">A GPT-4 powered chatbot that handles 80% of customer queries automatically, with context-aware responses and seamless handoff to human agents.</p>
-            <div class="flex gap-2 flex-wrap">
-              <span class="text-xs bg-gray-100 text-gray-600 rounded-full px-3 py-1">Python</span>
-              <span class="text-xs bg-gray-100 text-gray-600 rounded-full px-3 py-1">OpenAI</span>
-              <span class="text-xs bg-gray-100 text-gray-600 rounded-full px-3 py-1">FastAPI</span>
+            <p class="project-title">AI Customer Support Bot</p>
+            <p class="project-desc">A GPT-4 powered chatbot that handles 80% of customer queries automatically, with context-aware responses and seamless handoff to human agents.</p>
+            <div class="project-tags">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">OpenAI</span>
+              <span class="tech-tag">FastAPI</span>
             </div>
           </div>
         </div>
 
-        <!-- Project 2 -->
-        <div class="project-card fade-up delay-2">
-          <img
-            class="project-img"
-            src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=600&q=80"
-            alt="Computer Vision"
-          />
-          <div class="p-5">
+        <div class="project-card fade d2">
+          <img class="project-img" src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=600&q=80" alt="Computer Vision"/>
+          <div class="project-body">
             <span class="project-tag">Computer Vision</span>
-            <h3 class="font-bold text-base mb-1" style="font-family:'Playfair Display',serif;">Real-Time Object Detection</h3>
-            <p class="text-xs text-gray-400 leading-relaxed mb-4">YOLOv8-based object detection system for retail analytics — tracks foot traffic, shelf occupancy, and customer behavior in real time via CCTV feeds.</p>
-            <div class="flex gap-2 flex-wrap">
-              <span class="text-xs bg-gray-100 text-gray-600 rounded-full px-3 py-1">YOLOv8</span>
-              <span class="text-xs bg-gray-100 text-gray-600 rounded-full px-3 py-1">OpenCV</span>
-              <span class="text-xs bg-gray-100 text-gray-600 rounded-full px-3 py-1">PyTorch</span>
+            <p class="project-title">Real-Time Object Detection</p>
+            <p class="project-desc">YOLOv8-based object detection system for retail analytics — tracks foot traffic, shelf occupancy, and customer behavior in real time via CCTV feeds.</p>
+            <div class="project-tags">
+              <span class="tech-tag">YOLOv8</span>
+              <span class="tech-tag">OpenCV</span>
+              <span class="tech-tag">PyTorch</span>
             </div>
           </div>
         </div>
 
-        <!-- Project 3 -->
-        <div class="project-card fade-up delay-3">
-          <img
-            class="project-img"
-            src="delivery.png"
-            alt="Generative AI"
-          />
-          <div class="p-5">
-            <span class="project-tag">Generative AI</span>
-            <h3 class="font-bold text-base mb-1" style="font-family:'Playfair Display',serif;">AI Image Generator App</h3>
-            <p class="text-xs text-gray-400 leading-relaxed mb-4">Full-stack web app built on Stable Diffusion XL. Users describe a scene in text and receive studio-quality images in seconds with style presets.</p>
-            <div class="flex gap-2 flex-wrap">
-              <span class="text-xs bg-gray-100 text-gray-600 rounded-full px-3 py-1">React</span>
-              <span class="text-xs bg-gray-100 text-gray-600 rounded-full px-3 py-1">Stable Diffusion</span>
-              <span class="text-xs bg-gray-100 text-gray-600 rounded-full px-3 py-1">Node.js</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 4 -->
-        <div class="project-card fade-up delay-1">
-          <img
-            class="project-img"
-            src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=80"
-            alt="Data Dashboard"
-          />
-          <div class="p-5">
+       <div class="project-card fade d3">
+  <img class="project-img" src="delivery.png" alt="AI Image Generator"/>
+  
+  <div class="project-body">
+    <span class="project-tag">Generative AI</span>
+    <p class="project-title">AI Image Generator App</p>
+    <p class="project-desc">Full-stack web app built on Stable Diffusion XL. Users describe a scene in text and receive studio-quality images in seconds with style presets.</p>
+    <div class="project-tags">
+      <span class="tech-tag">React</span>
+      <span class="tech-tag">Stable Diffusion</span>
+      <span class="tech-tag">Node.js</span>
+    </div>
+  </div>
+</div>
+        <div class="project-card fade d1">
+          <img class="project-img" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=80" alt="Data Dashboard"/>
+          <div class="project-body">
             <span class="project-tag">ML · Analytics</span>
-            <h3 class="font-bold text-base mb-1" style="font-family:'Playfair Display',serif;">Predictive Sales Dashboard</h3>
-            <p class="text-xs text-gray-400 leading-relaxed mb-4">Machine learning pipeline that forecasts monthly revenue using historical sales data, seasonal trends, and external market signals with 92% accuracy.</p>
-            <div class="flex gap-2 flex-wrap">
-              <span class="text-xs bg-gray-100 text-gray-600 rounded-full px-3 py-1">scikit-learn</span>
-              <span class="text-xs bg-gray-100 text-gray-600 rounded-full px-3 py-1">Pandas</span>
-              <span class="text-xs bg-gray-100 text-gray-600 rounded-full px-3 py-1">Recharts</span>
+            <p class="project-title">Predictive Sales Dashboard</p>
+            <p class="project-desc">Machine learning pipeline that forecasts monthly revenue using historical sales data, seasonal trends, and external market signals with 92% accuracy.</p>
+            <div class="project-tags">
+              <span class="tech-tag">scikit-learn</span>
+              <span class="tech-tag">Pandas</span>
+              <span class="tech-tag">Recharts</span>
             </div>
           </div>
         </div>
 
-        <!-- Project 5 -->
-        <div class="project-card fade-up delay-2">
-          <img
-            class="project-img"
-            src="https://images.unsplash.com/photo-1589254065878-42c9da997008?w=600&q=80"
-            alt="Voice AI"
-          />
-          <div class="p-5">
+        <div class="project-card fade d2">
+          <img class="project-img" src="https://images.unsplash.com/photo-1589254065878-42c9da997008?w=600&q=80" alt="Voice AI"/>
+          <div class="project-body">
             <span class="project-tag">Speech AI</span>
-            <h3 class="font-bold text-base mb-1" style="font-family:'Playfair Display',serif;">Voice-to-Report Transcriber</h3>
-            <p class="text-xs text-gray-400 leading-relaxed mb-4">Whisper-powered transcription tool for medical professionals. Converts doctor-patient audio into structured SOAP notes and exports to PDF/EHR.</p>
-            <div class="flex gap-2 flex-wrap">
-              <span class="text-xs bg-gray-100 text-gray-600 rounded-full px-3 py-1">Whisper</span>
-              <span class="text-xs bg-gray-100 text-gray-600 rounded-full px-3 py-1">GPT-4</span>
-              <span class="text-xs bg-gray-100 text-gray-600 rounded-full px-3 py-1">Next.js</span>
+            <p class="project-title">Voice-to-Report Transcriber</p>
+            <p class="project-desc">Whisper-powered transcription tool for medical professionals. Converts doctor-patient audio into structured SOAP notes and exports to PDF/EHR.</p>
+            <div class="project-tags">
+              <span class="tech-tag">Whisper</span>
+              <span class="tech-tag">GPT-4</span>
+              <span class="tech-tag">Next.js</span>
             </div>
           </div>
         </div>
 
-        <!-- Project 6 -->
-        <div class="project-card fade-up delay-3">
-          <img
-            class="project-img"
-            src="https://images.unsplash.com/photo-1676299081847-824916de030a?w=600&q=80"
-            alt="AI Code Assistant"
-          />
-          <div class="p-5">
+        <div class="project-card fade d3">
+          <img class="project-img" src="https://images.unsplash.com/photo-1676299081847-824916de030a?w=600&q=80" alt="Code Review"/>
+          <div class="project-body">
             <span class="project-tag">Dev Tools · AI</span>
-            <h3 class="font-bold text-base mb-1" style="font-family:'Playfair Display',serif;">AI Code Review Assistant</h3>
-            <p class="text-xs text-gray-400 leading-relaxed mb-4">VS Code extension that uses Claude API to review pull requests, suggest refactors, spot security vulnerabilities, and generate unit tests on demand.</p>
-            <div class="flex gap-2 flex-wrap">
-              <span class="text-xs bg-gray-100 text-gray-600 rounded-full px-3 py-1">TypeScript</span>
-              <span class="text-xs bg-gray-100 text-gray-600 rounded-full px-3 py-1">Claude API</span>
-              <span class="text-xs bg-gray-100 text-gray-600 rounded-full px-3 py-1">VS Code API</span>
+            <p class="project-title">AI Code Review Assistant</p>
+            <p class="project-desc">VS Code extension that uses Claude API to review pull requests, suggest refactors, spot security vulnerabilities, and generate unit tests on demand.</p>
+            <div class="project-tags">
+              <span class="tech-tag">TypeScript</span>
+              <span class="tech-tag">Claude API</span>
+              <span class="tech-tag">VS Code API</span>
             </div>
           </div>
         </div>
 
       </div>
-    </div>
-  </section>
+    </section>
 
-<section>
- <!-- Achievements & Certificates -->
- <section id="projects" class="py-16 px-6 md:px-20" style="background: var(--bg-section);">
-    <div class="max-w-5xl mx-auto">
-      <div class="about-divider"></div>
-      <h2 class="section-title">My Achievements & Certificates</h2>
-      <p class="section-sub">A selection of AI-powered projects I've built — from intelligent assistants to computer vision and generative tools.</p>
+    <!-- ACHIEVEMENTS -->
+    <section id="achievements" class="achievements">
+      <div class="section-eyebrow"></div>
+      <h2 class="section-title">My Achievements &amp; Certificates</h2>
+      <p class="section-sub">Recognition and certifications earned through academic excellence, competitions, and professional development programs.</p>
+      <div class="achieve-grid">
 
-  <div class="grid md:grid-cols-2 gap-4">
+        <div class="achieve-card fade d1">
+          <div class="achieve-img">
+            <img src="deep-learning.jpeg" alt="Deep Learning Certificate" onerror="this.style.display='none'"/>
+          </div>
+          <div class="achieve-body">
+            <p class="achieve-org">IEEE Computer Society · 2025</p>
+            <p class="achieve-title">The Role of Deep Learning in Biomedical Research</p>
+          </div>
+        </div>
 
-    <!-- Card 1 -->
-    <div class="glass-strong rounded-2xl p-3 border border-fuchsia-500/20 hover:scale-[1.02] transition">
-      <img src="deep-learning.jpeg"
-           alt="Certificate"
-           class="w-120 h-80 object-cover rounded-xl mb-3">
+        <div class="achieve-card fade d2">
+          <div class="achieve-img">
+            <img src="hacking.jpeg" alt="Ethical Hacking" onerror="this.style.display='none'"/>
+          </div>
+          <div class="achieve-body">
+            <p class="achieve-org">University Seminar · 2025</p>
+            <p class="achieve-title">Ethical Hacking CTF</p>
+          </div>
+        </div>
 
-      <h4 class="text-black font-bold text-sm">The Role of Deep learning in Biomedical Research</h4>
-      <p class="text-fuchsia-700 text-xs font-semibold mt-1">
-        IEEE Computer Society · 2025 💻
-      </p>
-      <!-- <p class="text-purple-300 text-xs mt-2">
-        HTML, CSS, Tailwind CSS & JavaScript basics.
-      </p> -->
-    </div>
+        <div class="achieve-card fade d3">
+          <div class="achieve-img">
+            <img src="technology.jpeg" alt="IT Certificate" onerror="this.style.display='none'"/>
+          </div>
+          <div class="achieve-body">
+            <p class="achieve-org">IEEE Computer Society · 2024</p>
+            <p class="achieve-title">Big Opportunity in Information Technology</p>
+          </div>
+        </div>
 
-    <!-- Card 2 -->
-    <div class="glass-strong rounded-2xl p-3 border border-fuchsia-500/20 hover:scale-[1.02] transition">
-      <img src="hacking.jpeg"
-           alt="Achievement"
-           class="w-120 h-80 object-cover rounded-xl mb-3">
+        <div class="achieve-card fade d4">
+          <div class="achieve-img">
+            <img src="olympiad.jpeg" alt="Olympiad" onerror="this.style.display='none'"/>
+          </div>
+          <div class="achieve-body">
+            <p class="achieve-org">English Event · 2018</p>
+            <p class="achieve-title">Olympiad Participation</p>
+          </div>
+        </div>
 
-      <h4 class="text-black font-bold text-sm">Ethical Hacking CTF</h4>
-      <p class="text-fuchsia-700 text-xs font-semibold mt-1">
-        University Seminar · 2025 🔬
-      </p>
-      <p class="text-purple-300 text-xs mt-2">
-        Innovation & problem-solving projects.
-      </p>
-    </div>
+      </div>
+    </section>
 
-    <!-- Card 3 -->
-    <div class="glass-strong rounded-2xl p-3 border border-fuchsia-500/20 hover:scale-[1.02] transition">
-      <img src="technology.jpeg"
-           alt="Certificate"
-           class="w-120 h-80 object-cover rounded-xl mb-3">
-
-      <h4 class="text-black font-bold text-sm">Big Opportunity in Information Technology</h4>
-      <p class="text-fuchsia-700 text-xs font-semibold mt-1">
-        IEEE Computer Society· 2024 🎨
-      </p>
-      <p class="text-purple-7 00 text-xs mt-2">
-        Information technology trends and applications.
-      </p>
-    </div>
-
-    <!-- Card 4 -->
-    <div class="glass-strong rounded-2xl p-3 border border-fuchsia-500/20 hover:scale-[1.02] transition">
-      <img src="olympiad.jpeg"
-           alt="Achievement"
-           class="w-120 h-80 object-cover rounded-xl mb-3">
-
-      <h4 class="text-black font-bold text-sm">Olympiad Participation</h4>
-      <p class="text-fuchsia-700 text-xs font-semibold mt-1">
-        English Event · 2018 🚀
-      </p>
-     
-    </div>
-
-  </div>
-</div> </section>
-
-
-
-
-
-  <!-- ───── RESUME ───── -->
-  <section id="resume" class="resume-section py-16 px-6 md:px-20">
-    <div class="max-w-4xl mx-auto">
-      <div class="about-divider"></div>
-      <h2 class="section-title mb-10">A summary of My Resume</h2>
-      <div class="grid md:grid-cols-2 gap-10">
+    <!-- RESUME -->
+    <section id="resume" class="resume">
+      <div class="section-eyebrow"></div>
+      <h2 class="section-title">A Summary of My Resume</h2>
+      <p class="section-sub" style="margin-bottom:3rem;"></p>
+      <div class="resume-grid">
 
         <!-- Education -->
         <div>
-          <h3 class="text-base font-bold mb-6 flex items-center gap-2">
-            <span class="inline-block w-5 h-5 rounded" style="background:var(--accent);"></span>
-            My Education
-          </h3>
-          <div class="space-y-6">
+          <p class="resume-col-title">My Education</p>
+          <div class="resume-items">
             <div class="resume-item">
-              <p class="font-semibold text-sm">Bsc in Computer Engineering</p>
-              <p class="text-xs text-orange-400 font-medium mb-1">International Islamic University Chittagong / 2024 - 2027</p>
-              <p class="text-xs text-gray-900 leading-relaxed">2+ years of experience</p>
+              <p class="resume-role">Bsc in Computer Engineering</p>
+              <p class="resume-where">International Islamic University Chittagong / 2024 – 2027</p>
+              <p class="resume-desc">2+ years of hands-on experience in software development, algorithms, and systems design.</p>
             </div>
             <div class="resume-item">
-              <p class="font-semibold text-sm">Sylhet Govt Womens College</p>
-              <p class="text-xs text-orange-400 font-medium mb-1">2020-2024</p>
-              <p class="text-xs text-gray-900 leading-relaxed">Team-Work</p>
+              <p class="resume-role">Sylhet Govt. Women's College</p>
+              <p class="resume-where">2020 – 2024</p>
+              <p class="resume-desc">Developed strong teamwork and analytical skills through collaborative academic projects.</p>
             </div>
             <div class="resume-item">
-              <p class="font-semibold text-sm">Blue Bird School & College,Sylhet</p>
-              <p class="text-xs text-orange-400 font-medium mb-1">2010-2020</p>
-              <p class="text-xs text-gray-900 leading-relaxed">Programming-Public speaking.</p>
+              <p class="resume-role">Blue Bird School & College, Sylhet</p>
+              <p class="resume-where">2010 – 2020</p>
+              <p class="resume-desc">Foundation in programming, mathematics, and public speaking.</p>
             </div>
           </div>
         </div>
 
-
-
         
-       <!-- Experience -->
-<div>
-  <h3 class="text-base font-bold mb-6 flex items-center gap-2">
-    <span class="inline-block w-5 h-5 rounded" style="background:var(--accent);"></span>
-    My Experience
-  </h3>
+        <div>
+          <p class="resume-col-title">My Experience</p>
+          <div class="resume-items">
+            <div class="resume-item">
+              <p class="resume-role">Club Member</p>
+              <p class="resume-where">University / Ongoing</p>
+              <p class="resume-desc">Active member in university club activities, participating in events, workshops, and organizing programs.</p>
+            </div>
+            <div class="resume-item">
+              <p class="resume-role">Teamwork &amp; Group Projects</p>
+              <p class="resume-where">Academic Projects / Ongoing</p>
+              <p class="resume-desc">Worked collaboratively in team-based projects, improving communication, leadership, and problem-solving skills.</p>
+            </div>
+            <div class="resume-item">
+              <p class="resume-role">Research Interest</p>
+              <p class="resume-where">AI / IoT / Women Safety</p>
+              <p class="resume-desc">Engaged in research-based learning focused on AI, IoT systems, and women's safety using smartphone sensor data.</p>
+            </div>
+          </div>
+        </div>
 
-  <div class="space-y-6">
+      </div>
+      <div class="resume-center">
+        <a href="./images/cv.pdf" download class="btn-primary" style="display:inline-flex;">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"/></svg>
+          Download CV
+        </a>
+      </div>
+    </section>
 
-    <div class="resume-item">
-      <p class="font-semibold text-sm">Club Member</p>
-      <p class="text-xs text-orange-400 font-medium mb-1">University / Ongoing</p>
-      <p class="text-xs text-gray-900 leading-relaxed">
-        Active member in university club activities, participating in events, workshops, and organizing programs.
-      </p>
-    </div>
+    
+    <section id="contact" class="contact">
+      <div class="contact-grid">
 
-    <div class="resume-item">
-      <p class="font-semibold text-sm">Teamwork & Group Projects</p>
-      <p class="text-xs text-orange-400 font-medium mb-1">Academic Projects / Ongoing</p>
-      <p class="text-xs text-gray-900 leading-relaxed">
-        Worked collaboratively in team-based projects, improving communication, leadership, and problem-solving skills.
-      </p>
-    </div>
+        <div>
+          <p class="contact-title">Lets Connect</p>
+          <p class="contact-sub">Please fill the form in this section to contact with me or call between 8:00 A.M and 6:30 P.M, Monday through Friday.</p>
+          <div class="social-links">
+            <a href="#" class="social-btn" title="Twitter">
+              <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.742l7.737-8.835L1.254 2.25H8.08l4.259 5.625 5.905-5.625zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="#" class="social-btn" title="LinkedIn">
+              <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+            <a href="#" class="social-btn" title="GitHub">
+              <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            </a>
+          </div>
+        </div>
 
-    <div class="resume-item">
-      <p class="font-semibold text-sm">Research Interest</p>
-      <p class="text-xs text-orange-400 font-medium mb-1">AI / IoT / Women Safety</p>
-      <p class="text-xs text-gray-900 leading-relaxed">
-        Engaged in research-based learning focused on AI, IoT systems, and women's safety using smartphone sensor data.
-      </p>
-    </div>
+        <div>
+          <p class="contact-title">Let's Message me</p>
+          <div class="form-fields">
+            <input type="text" placeholder="First name" class="form-input"/>
+            <input type="email" placeholder="Your email" class="form-input"/>
+            <textarea placeholder="Message" rows="3" class="form-input" style="resize:none;"></textarea>
+            <button class="btn-submit">Submit</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    
+    <footer>© 2026 Afia's Portfolio. Crafted with ♥</footer>
 
   </div>
 </div>
-
-<!-- Button -->
-<div class="text-center mt-10">
-  <button class="btn-primary-custom inline-flex items-center gap-2">
-    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"/>
-    </svg>
-    Download CV
-  </button>
-</div>
-  </section>
-
-  <!-- ───── CONTACT ───── -->
-  <section id="contact" class="contact-section py-16 px-6 md:px-20">
-    <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-12">
-
-      <!-- Lets Connect -->
-      <div>
-        <h2 class="text-2xl font-bold mb-3" style="font-family:'Playfair Display',serif;">Lets Connect</h2>
-        <p class="text-sm text-gray-500 leading-relaxed mb-6 max-w-xs">
-          Please fill the form in this section to contact with me or call between 8:00 A.M and 6:30 P.MT, Monday through Friday.
-        </p>
-        <div class="flex gap-3">
-          <!-- Twitter -->
-          <a href="#" class="social-link" style="background:#f3f4f6; color:#27354c;" title="Twitter">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.742l7.737-8.835L1.254 2.25H8.08l4.259 5.625 5.905-5.625zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-          </a>
-          <!-- LinkedIn -->
-          <a href="#" class="social-link" style="background:#f3f4f6; color:#1f2d43;" title="LinkedIn">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-          </a>
-          <!-- GitHub -->
-          <a href="#" class="social-link" style="background:#f3f4f6; color:#223149;" title="GitHub">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-          </a>
-        </div>
-      </div>
-
-      <!-- Let's Message -->
-      <div>
-        <h2 class="text-2xl font-bold mb-5" style="font-family:'Playfair Display',serif;">Let's Message me</h2>
-        <div class="space-y-5">
-          <div>
-            <input type="text" placeholder="First name" class="form-input"/>
-          </div>
-          <div>
-            <input type="email" placeholder="Your email" class="form-input"/>
-          </div>
-          <div>
-            <textarea placeholder="Message" rows="3" class="form-input resize-none"></textarea>
-          </div>
-          <button class="btn-primary-custom w-full text-center">Submit</button>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ───── FOOTER ───── -->
-  <footer class="py-5 text-center text-xs text-gray-400 border-t" style="background:#fff; border-color:var(--border-light);">
-    © 2026 Afia's Portfolio. Crafted with ♥
-  </footer>
 
 </body>
 </html>
